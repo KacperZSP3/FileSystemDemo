@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    ============================================================================
+    LEKCJA File system — operacje na plikach
+    Plik: PlikiPage.xaml — demonstracja zapisu/odczytu plików i FilePicker
+    ============================================================================
+  -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FileSystemDemo.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Operacje na plikach"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="2" Color="Gray" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 1: ZAPIS I ODCZYT TEKSTU                             -->
+            <!-- >>> Sekcja 3: Operacje na plikach — System.IO    -->
+            <!--                                                              -->
+            <!-- Demonstracja File.WriteAllTextAsync i ReadAllTextAsync.      -->
+            <!-- Path.Combine buduje ścieżkę cross-platform (Sekcja 3.1).   -->
+            <!-- ============================================================ -->
+            <Label Text="1. Zapis i odczyt tekstu"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label Text="Zapisz tekst do pliku, potem go odczytaj"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <!--
+                Sekcja 3.2 — File.WriteAllTextAsync zapisuje tekst do pliku.
+                Tworzy plik jeśli nie istnieje, nadpisuje jeśli istnieje.
+            -->
+            <Entry x:Name="ZapisEntry"
+                   Placeholder="Wpisz tekst do zapisania"
+                   FontSize="14" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Zapisz"
+                        BackgroundColor="DarkBlue"
+                        TextColor="White"
+                        Clicked="OnZapiszTekstClicked" />
+
+                <!--
+                    Sekcja 3.2 — File.ReadAllTextAsync odczytuje tekst z pliku.
+                    Sekcja 3.3 — File.Exists sprawdza czy plik istnieje
+                    przed próbą odczytu.
+                -->
+                <Button Text="Odczytaj"
+                        BackgroundColor="DarkGreen"
+                        TextColor="White"
+                        Clicked="OnOdczytajTekstClicked" />
+            </HorizontalStackLayout>
+
+            <Frame BackgroundColor="#F5F5F5" Padding="12" CornerRadius="8">
+                <Label x:Name="OdczytanyTekstLabel"
+                       Text="(brak danych)"
+                       FontSize="13"
+                       TextColor="Gray" />
+            </Frame>
+
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 2: DZIENNIK — APPEND                                  -->
+            <!-- >>> Sekcja 3.2: File.AppendAllTextAsync           -->
+            <!--                                                              -->
+            <!-- AppendAllTextAsync dopisuje tekst na końcu pliku.           -->
+            <!-- Idealny do dzienników, logów, historii.                     -->
+            <!-- ============================================================ -->
+            <Label Text="2. Dziennik — dopisywanie wpisów"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label Text="Każdy wpis z datą i godziną dopisywany na końcu pliku"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <Editor x:Name="WpisEditor"
+                    Placeholder="Napisz wpis do dziennika..."
+                    AutoSize="TextChanges"
+                    HeightRequest="60"
+                    FontSize="14" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Dodaj wpis"
+                        BackgroundColor="#9C27B0"
+                        TextColor="White"
+                        Clicked="OnDodajWpisClicked" />
+
+                <!--
+                    Sekcja 3.4 — File.Delete usuwa plik.
+                    Zawsze z potwierdzeniem użytkownika!
+                -->
+                <Button Text="Wyczyść dziennik"
+                        BackgroundColor="#FF5722"
+                        TextColor="White"
+                        Clicked="OnWyczyscDziennikClicked" />
+            </HorizontalStackLayout>
+
+            <Frame BackgroundColor="#FFF8E1" Padding="12" CornerRadius="8"
+                   MaximumHeightRequest="200">
+                <ScrollView>
+                    <Label x:Name="DziennikLabel"
+                           Text="(brak wpisów)"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </ScrollView>
+            </Frame>
+
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 3: INFORMACJE O KATALOGACH                            -->
+            <!-- >>> Sekcja 2: Katalogi aplikacji                  -->
+            <!--                                                              -->
+            <!-- Sekcja 2.1 — AppDataDirectory: dane trwałe                  -->
+            <!-- Sekcja 2.2 — CacheDirectory: dane tymczasowe                -->
+            <!-- Sekcja 3.5 — Directory.GetFiles: lista plików               -->
+            <!-- ============================================================ -->
+            <Label Text="3. Katalogi i pliki"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Button Text="Pokaż informacje o katalogach"
+                    BackgroundColor="#607D8B"
+                    TextColor="White"
+                    Clicked="OnPokazKatalogiClicked" />
+
+            <Label x:Name="KatalogiInfoLabel"
+                   Text=""
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <Label x:Name="ListaPlkowLabel"
+                   Text=""
+                   FontSize="11"
+                   TextColor="DarkGray" />
+
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 4: FILEPICKER — IMPORT PLIKU                          -->
+            <!-- >>> Sekcja 5: FilePicker                          -->
+            <!--                                                              -->
+            <!-- Sekcja 5.1 — FilePicker.Default.PickAsync                   -->
+            <!-- Sekcja 5.2 — PickOptions i FilePickerFileType               -->
+            <!-- Sekcja 5.3 — FileResult: FileName, OpenReadAsync            -->
+            <!-- ============================================================ -->
+            <Label Text="4. Import pliku (FilePicker)"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label Text="Wybierz plik tekstowy z urządzenia i wyświetl zawartość"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <!--
+                Sekcja 5.1 — FilePicker.Default.PickAsync otwiera
+                systemowe okno dialogowe wyboru pliku.
+
+                Sekcja 5.2 — PickOptions filtruje typy plików.
+                Android: MIME type ("text/plain")
+                iOS: UTType ("public.plain-text")
+                Windows: rozszerzenie (".txt")
+            -->
+            <Button Text="Wybierz plik .txt"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    Clicked="OnWybierzPlikClicked" />
+
+            <Label x:Name="ImportStatusLabel"
+                   Text=""
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Frame x:Name="ImportFrame"
+                   BackgroundColor="#E8F5E9"
+                   Padding="12"
+                   CornerRadius="8"
+                   IsVisible="False"
+                   MaximumHeightRequest="200">
+                <ScrollView>
+                    <Label x:Name="ImportTrescLabel"
+                           Text=""
+                           FontSize="12" />
+                </ScrollView>
+            </Frame>
+
+
+            <!-- Stopka -->
+            <BoxView HeightRequest="2" Color="Gray" Margin="0,5,0,0" />
+            <Label Text="FileSystem - Demo"
+                   HorizontalOptions="Center"
+                   FontSize="12"
+                   TextColor="Gray"
+                   Margin="0,0,0,30" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
